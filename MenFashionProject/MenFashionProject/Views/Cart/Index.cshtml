@@ -1,0 +1,157 @@
+﻿@model List<MenFashionProject.Models.CartItem>
+@using MenFashionProject.Models
+@using MenFashionProject.Helpers
+
+@{
+    ViewData["Title"] = "Giỏ Hàng";
+
+    var voucher = Context.Session.GetObjectFromJson<Voucher>("MY_VOUCHER");
+
+    decimal subTotal = Model.Sum(x => x.Total);
+    decimal discount = 0;
+
+    if (voucher != null)
+    {
+        if (voucher.DiscountType == 1) // Giảm tiền cố định
+        {
+            discount = voucher.DiscountValue;
+        }
+        else if (voucher.DiscountType == 2) // Giảm %
+        {
+            discount = subTotal * voucher.DiscountValue / 100;
+        }
+    }
+
+    decimal finalTotal = subTotal - discount;
+    if (finalTotal < 0) finalTotal = 0;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/cart.css" asp-append-version="true" />
+}
+
+<div class="container cart-page py-5">
+    <h2 class="cart-title">Giỏ hàng của bạn</h2>
+
+    <!-- ===== THÔNG BÁO LỖI / THÀNH CÔNG ===== -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="row">
+            <!-- ===== DANH SÁCH SẢN PHẨM ===== -->
+            <div class="col-lg-8">
+                <div class="cart-box">
+                    <table class="table cart-table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th>Giá</th>
+                                <th>Số lượng</th>
+                                <th>Thành tiền</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="cart-product">
+                                            <img src="~/images/@item.Image" alt="@item.ProductName" />
+                                            <div>
+                                                <div class="name">@item.ProductName</div>
+                                                <small>Size: @item.Size | Màu: @item.Color</small>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td class="price">
+                                        @item.Price.ToString("#,##0") đ
+                                    </td>
+
+                                    <td>
+                                        <div class="qty-wrapper">
+                                            <a class="qty-btn"
+                                               href="/Cart/UpdateQuantity?id=@item.ProductId&size=@item.Size&color=@item.Color&change=-1">−</a>
+
+                                            <input type="text" value="@item.Quantity" readonly />
+
+                                            <a class="qty-btn"
+                                               href="/Cart/UpdateQuantity?id=@item.ProductId&size=@item.Size&color=@item.Color&change=1">+</a>
+                                        </div>
+                                    </td>
+
+                                    <td class="total">
+                                        @item.Total.ToString("#,##0") đ
+                                    </td>
+
+                                    <td class="text-center">
+                                        <a href="/Cart/Remove?id=@item.ProductId&size=@item.Size&color=@item.Color"
+                                           onclick="return confirm('Xóa sản phẩm này khỏi giỏ hàng?')"
+                                           class="remove-btn">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ===== TỔNG TIỀN ===== -->
+            <div class="col-lg-4">
+                <div class="cart-summary">
+                    <h5>Cộng giỏ hàng</h5>
+
+                    <div class="summary-row">
+                        <span>Tạm tính</span>
+                        <span>@subTotal.ToString("#,##0") đ</span>
+                    </div>
+
+                    @if (voucher != null)
+                    {
+                        <div class="summary-row text-success">
+                            <span>Giảm giá</span>
+                            <span>- @discount.ToString("#,##0") đ</span>
+                        </div>
+                    }
+
+                    <div class="summary-row total">
+                        <span>Tổng tiền</span>
+                        <span>@finalTotal.ToString("#,##0") đ</span>
+                    </div>
+
+                    <a href="/Checkout/Index" class="btn btn-dark w-100 mb-2">
+                        Tiến hành thanh toán
+                    </a>
+
+                    <a href="/" class="btn btn-outline-secondary w-100">
+                        Tiếp tục mua sắm
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="cart-empty text-center">
+            <i class="fa-solid fa-cart-shopping fa-3x mb-3"></i>
+            <p>Giỏ hàng của bạn đang trống</p>
+            <a href="/" class="btn btn-dark">Mua sắm ngay</a>
+        </div>
+    }
+</div>

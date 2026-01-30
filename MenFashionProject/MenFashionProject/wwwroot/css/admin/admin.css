@@ -1,0 +1,242 @@
+﻿/* --- 1. BIẾN TOÀN CỤC --- */
+/* --- Cấu trúc tổng quát --- */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+}
+/* Tùy chỉnh phần đầu Sidebar */
+.sidebar-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 10px;
+}
+
+/* Tùy chỉnh Logo */
+.admin-logo {
+    max-width: 150px; /* Điều chỉnh độ rộng logo tùy ý */
+    height: auto;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.2)); /* Tạo hiệu ứng sáng nhẹ cho logo */
+    transition: transform 0.3s ease;
+}
+
+    .admin-logo:hover {
+        transform: scale(1.1); /* Hiệu ứng phóng to nhẹ khi di chuột */
+    }
+
+.sidebar-header h5 {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.9);
+}
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    /* Kết hợp Gradient và Ảnh nền giúp giao diện có chiều sâu như ảnh mẫu */
+    background-image: linear-gradient(180deg, rgba(44, 62, 80, 0.85) 0%, rgba(75, 0, 130, 0.9) 100%), url('../../images/nenadmin.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    z-index: 1000;
+    overflow-y: auto;
+    transition: all 0.3s;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.2);
+}
+
+.main-content {
+    margin-left: 260px;
+    padding: 25px;
+    min-height: 100vh;
+}
+
+/* --- Sidebar Menu --- */
+.sidebar-menu a {
+    display: block;
+    padding: 12px 20px;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+    .sidebar-menu a:hover, .sidebar-menu a.active {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        border-left: 4px solid #fff;
+    }
+
+.sidebar-menu i {
+    width: 25px;
+    margin-right: 10px;
+}
+
+/* --- Top Navbar --- */
+.admin-navbar {
+    background: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-bottom: 30px !important;
+}
+
+/* --- 5. THẺ THỐNG KÊ (STAT CARDS) --- */
+.stat-card {
+    border: none;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    height: 100%;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+}
+
+    .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md) !important;
+    }
+
+    .stat-card .card-body {
+        padding: 20px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .stat-card .stat-number {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 5px 0;
+    }
+
+    .stat-card .card-title {
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 0;
+    }
+
+    /* Hiệu ứng Icon chìm phía sau */
+    .stat-card i.fs-1 {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 3rem !important;
+        opacity: 0.2;
+        z-index: 1;
+    }
+
+/* --- 6. MÀU SẮC THẺ --- */
+.bg-balance {
+    background-color: #fff !important;
+    color: #333;
+    border: 1px solid #e0e0e0;
+}
+
+.bg-yellow {
+    background-color: #f1c40f !important;
+    color: #fff;
+}
+
+.bg-cyan {
+    background-color: #00bcd4 !important;
+    color: #fff;
+}
+
+.bg-purple {
+    background-color: #5c6bc0 !important;
+    color: #fff;
+}
+
+.bg-green {
+    background-color: #4caf50 !important;
+    color: #fff;
+}
+
+.bg-red {
+    background-color: #f44336 !important;
+    color: #fff;
+}
+
+/* --- 7. FOOTER CỦA THẺ --- */
+.card-footer-detail {
+    display: block;
+    padding: 8px;
+    font-size: 0.8rem;
+    text-align: center;
+    text-decoration: none;
+    background: rgba(0, 0, 0, 0.1);
+    color: white !important;
+    transition: background 0.2s;
+    border: none;
+}
+
+    .card-footer-detail:hover {
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+.bg-balance .card-footer-detail {
+    background: #f8f9fa;
+    color: #666 !important;
+    border-top: 1px solid #eee;
+}
+
+/* --- 8. BẢNG & BIỂU ĐỒ --- */
+.card-header.bg-info {
+    background-color: #00acc1 !important;
+    font-size: 0.9rem;
+    padding: 12px 20px;
+}
+
+.table thead th {
+    background-color: #fdfdfd;
+    color: #666;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 15px;
+    border-bottom: 2px solid #eee;
+}
+
+.table td {
+    padding: 12px 15px;
+    vertical-align: middle;
+}
+
+.table-info {
+    background-color: #e0f7fa !important;
+}
+
+.badge-status {
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.75rem;
+}
+
+canvas {
+    max-width: 100%;
+}
+.sidebar-back {
+    display: flex;
+    align-items: center;
+    margin: 30px 15px 15px 15px;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.1); /* Nền mờ */
+    color: #ff8a80 !important; /* Màu san hô nổi bật trên nền tối */
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 1px dashed rgba(255, 255, 255, 0.3);
+}
+
+    .sidebar-back:hover {
+        background: rgba(255, 87, 34, 0.2);
+        color: #fff !important;
+        border: 1px solid #ff5722;
+        transform: translateX(5px); /* Hiệu ứng nhích nhẹ sang phải */
+    }
+
+    .sidebar-back i {
+        margin-right: 10px;
+        font-size: 1rem;
+    }

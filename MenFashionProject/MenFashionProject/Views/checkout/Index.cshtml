@@ -1,0 +1,224 @@
+﻿@using MenFashionProject.Models
+@{
+    ViewData["Title"] = "Thanh Toán";
+    var cart = ViewBag.Cart as List<CartItem>;
+
+    // 1. LẤY CÁC THÔNG SỐ TIỀN TỪ CONTROLLER
+    var subTotal = (decimal)(ViewBag.SubTotal ?? 0);
+    var discountPercent = (int)(ViewBag.DiscountPercent ?? 0);
+    var vipDiscountAmount = (decimal)(ViewBag.DiscountAmount ?? 0);
+
+    // THÊM MỚI: Thông tin Voucher
+    var voucherDiscountAmount = (decimal)(ViewBag.VoucherDiscountAmount ?? 0);
+    var appliedVoucher = ViewBag.AppliedVoucher as Voucher;
+
+    var grandTotal = (decimal)(ViewBag.GrandTotal ?? 0);
+    var user = ViewBag.User as User;
+}
+
+<div class="container py-5">
+    <h2 class="text-uppercase fw-bold mb-4 text-center">Xác Nhận Đơn Hàng</h2>
+
+    <form asp-controller="Checkout" asp-action="ProcessCheckout" method="post">
+
+        @if (ViewBag.IsBuyNow == true)
+        {
+            var item = cart.FirstOrDefault();
+            if (item != null)
+            {
+                <input type="hidden" name="productId" value="@item.ProductId" />
+                <input type="hidden" name="quantity" value="@item.Quantity" />
+                <input type="hidden" name="size" value="@item.Size" />
+                <input type="hidden" name="color" value="@item.Color" />
+            }
+        }
+
+        <div class="row">
+            @* --- CỘT TRÁI: THÔNG TIN KHÁCH HÀNG & THANH TOÁN --- *@
+            <div class="col-md-7">
+                <div class="card p-4 shadow-sm border-0 mb-4">
+                    <h5 class="fw-bold mb-3">Thông Tin Giao Hàng</h5>
+
+                    <div class="mb-3">
+                        <label class="form-label">Họ và tên người nhận</label>
+                        <input type="text" name="customerName" class="form-control" required
+                               placeholder="VD: Nguyễn Văn A"
+                               value="@(user != null ? user.FullName : "")">
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Số điện thoại</label>
+                            <input type="text" name="phone" class="form-control" required
+                                   placeholder="VD: 0988xxxxxx"
+                                   value="@(user != null ? user.Phone : "")">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email (Tùy chọn)</label>
+                            <input type="email" name="email" class="form-control"
+                                   placeholder="example@gmail.com"
+                                   value="@(user != null ? user.Email : "")">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Địa chỉ nhận hàng</label>
+                        <textarea name="address" class="form-control" rows="3" required
+                                  placeholder="Số nhà, đường, phường/xã...">@(user != null ? user.Address : "")</textarea>
+                    </div>
+
+                    <h5 class="fw-bold mt-4 mb-3">Phương Thức Thanh Toán</h5>
+                    <div class="payment-methods">
+                        <div class="form-check border rounded p-3 mb-2 shadow-sm">
+                            <input class="form-check-input ms-0 me-2" type="radio" name="paymentMethod" id="cod" value="1" checked>
+                            <label class="form-check-label fw-bold" for="cod">
+                                <i class="fa-solid fa-money-bill-wave text-success me-2"></i>Thanh toán khi nhận hàng (COD)
+                            </label>
+                        </div>
+
+                        <div class="form-check border rounded p-3 mb-2 shadow-sm">
+                            <input class="form-check-input ms-0 me-2" type="radio" name="paymentMethod" id="banking" value="2">
+                            <label class="form-check-label fw-bold" for="banking">
+                                <i class="fa-solid fa-qrcode text-primary me-2"></i>Chuyển khoản qua mã QR Ngân hàng
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @* --- CỘT PHẢI: TÓM TẮT ĐƠN HÀNG & VOUCHER --- *@
+            <div class="col-md-5">
+                <div class="card p-4 bg-light border-0 shadow-sm">
+                    <h5 class="fw-bold mb-3">Đơn Hàng Của Bạn</h5>
+
+                    <div class="mb-3" style="max-height: 250px; overflow-y: auto;">
+                        @foreach (var item in cart)
+                        {
+                            <div class="d-flex align-items-center mb-3 border-bottom pb-2">
+                                <img src="~/images/@item.Image" style="width: 50px; height: 50px; object-fit: cover;" class="rounded me-2">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-0 small fw-bold">@item.ProductName</h6>
+                                    <small class="d-block text-muted">
+                                        Size: @item.Size | Màu: @item.Color | x@item.Quantity
+                                    </small>
+                                </div>
+                                <span class="fw-bold small">@item.Total.ToString("#,##0") đ</span>
+                            </div>
+                        }
+                    </div>
+
+                    @* KHU VỰC NHẬP VOUCHER *@
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-uppercase">Mã giảm giá</label>
+                        @if (appliedVoucher == null)
+                        {
+                            <div class="input-group">
+                                <input type="text" id="txtVoucher" class="form-control" placeholder="Nhập mã...">
+                                <button type="button" class="btn btn-dark" onclick="applyVoucher()">Áp dụng</button>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-success d-flex justify-content-between align-items-center p-2 mb-0">
+                                <div>
+                                    <i class="fa-solid fa-ticket me-1"></i>
+                                    <strong>@appliedVoucher.Code</strong>
+                                    <small class="d-block text-muted" style="font-size: 10px;">
+                                        @(appliedVoucher.ApplyType == 2 ? "(Áp dụng cho 1 sản phẩm)" : "(Áp dụng toàn đơn)")
+                                    </small>
+                                </div>
+                                <button type="button" class="btn-close" onclick="removeVoucher()"></button>
+                            </div>
+                        }
+                        <div id="voucherMsg" class="mt-1"></div>
+                    </div>
+
+                    @* CHI TIẾT TIỀN *@
+                    <div class="summary-details border-top pt-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tạm tính:</span>
+                            <span class="fw-bold">@subTotal.ToString("#,##0") đ</span>
+                        </div>
+
+                        @if (discountPercent > 0)
+                        {
+                            <div class="d-flex justify-content-between mb-2 text-warning">
+                                <span><i class="fa-solid fa-crown me-1"></i> VIP (@discountPercent%):</span>
+                                <span class="fw-bold">-@vipDiscountAmount.ToString("#,##0") đ</span>
+                            </div>
+                        }
+
+                        @if (voucherDiscountAmount > 0)
+                        {
+                            <div class="d-flex justify-content-between mb-2 text-primary">
+                                <span><i class="fa-solid fa-tag me-1"></i> Mã giảm giá:</span>
+                                <span class="fw-bold">-@voucherDiscountAmount.ToString("#,##0") đ</span>
+                            </div>
+                        }
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Phí vận chuyển:</span>
+                            <span class="fw-bold text-success">Miễn phí</span>
+                        </div>
+
+                        <hr>
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="h5 fw-bold">Tổng Cộng:</span>
+                            <span class="h4 fw-bold text-danger">@grandTotal.ToString("#,##0") đ</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-dark w-100 py-3 fw-bold text-uppercase shadow">
+                            Đặt Hàng Ngay
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        function applyVoucher() {
+            // Sử dụng Javascript thuần thay vì jQuery ($)
+            var codeInput = document.getElementById('txtVoucher');
+            var msgDiv = document.getElementById('voucherMsg');
+            var code = codeInput ? codeInput.value : '';
+
+            if (!code || code.trim() === "") {
+                if (msgDiv) msgDiv.innerHTML = '<small class="text-warning">Vui lòng nhập mã.</small>';
+                return;
+            }
+
+            // Gửi yêu cầu bằng Fetch API (thay cho $.ajax)
+            fetch('/Checkout/ApplyVoucher', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams({ 'code': code })
+            })
+            .then(response => response.json())
+            .then(res => {
+                if (res.success) {
+                    window.location.reload(); // Tải lại trang để cập nhật tiền
+                } else {
+                    if (msgDiv) msgDiv.innerHTML = '<small class="text-danger">' + res.message + '</small>';
+                }
+            })
+            .catch(error => {
+                console.error('Lỗi:', error);
+                if (msgDiv) msgDiv.innerHTML = '<small class="text-danger">Lỗi kết nối máy chủ.</small>';
+            });
+        }
+
+        function removeVoucher() {
+            fetch('/Checkout/RemoveVoucher', { method: 'POST' })
+            .then(response => response.json())
+            .then(res => {
+                if (res.success) window.location.reload();
+            });
+        }
+    </script>
+}

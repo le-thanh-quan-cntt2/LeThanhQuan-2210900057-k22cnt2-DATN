@@ -1,0 +1,453 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\views\\product\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\views\\product\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\areas\\admin\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\areas\\admin\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\controllers\\checkoutcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\controllers\\checkoutcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\models\\orderdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\models\\orderdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\models\\productattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\models\\productattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\views\\checkout\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\views\\checkout\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\views\\product\\discount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\views\\product\\discount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\wwwroot\\css\\admin\\product.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\wwwroot\\css\\admin\\product.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\areas\\admin\\views\\product\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\areas\\admin\\views\\product\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\models\\post.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\models\\post.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\areas\\admin\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\areas\\admin\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\areas\\admin\\views\\product\\attributes.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\areas\\admin\\views\\product\\attributes.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\areas\\admin\\views\\product\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\areas\\admin\\views\\product\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\wwwroot\\css\\product.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\wwwroot\\css\\product.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\areas\\admin\\views\\product\\editattribute.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\areas\\admin\\views\\product\\editattribute.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\models\\productimage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\models\\productimage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\areas\\admin\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\areas\\admin\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|d:\\k22cnt-tttn-lt.quan\\k22cnt1-tttn\\menfashionproject\\menfashionproject\\areas\\admin\\controllers\\voucheradmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C557AD31-8328-4A44-B072-D39A8084EC2C}|MenFashionProject\\MenFashionProject.csproj|solutionrelative:menfashionproject\\areas\\admin\\controllers\\voucheradmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Views\\Cart\\Index.cshtml",
+              "RelativeDocumentMoniker": "MenFashionProject\\Views\\Cart\\Index.cshtml",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Views\\Cart\\Index.cshtml",
+              "RelativeToolTip": "MenFashionProject\\Views\\Cart\\Index.cshtml",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAswJ0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-30T13:51:40.322Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Views\\Product\\Details.cshtml",
+              "RelativeDocumentMoniker": "MenFashionProject\\Views\\Product\\Details.cshtml",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Views\\Product\\Details.cshtml*",
+              "RelativeToolTip": "MenFashionProject\\Views\\Product\\Details.cshtml*",
+              "ViewState": "AgIAABMAAAAAAAAAAAAswDoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-29T06:24:55.618Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "MenFashionProject\\Controllers\\ProductController.cs",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "MenFashionProject\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAAJwAAAAAAAAAAAAowMwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-28T06:26:31.902Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Product.cs",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Models\\Product.cs",
+              "RelativeDocumentMoniker": "MenFashionProject\\Models\\Product.cs",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Models\\Product.cs",
+              "RelativeToolTip": "MenFashionProject\\Models\\Product.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAIwD4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-29T06:24:22.444Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "MenFashionProject\\Controllers\\CartController.cs",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Controllers\\CartController.cs",
+              "RelativeToolTip": "MenFashionProject\\Controllers\\CartController.cs",
+              "ViewState": "AgIAAMsAAAAAAAAAAAAswPwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-28T11:50:10.221Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CheckoutController.cs",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Controllers\\CheckoutController.cs",
+              "RelativeDocumentMoniker": "MenFashionProject\\Controllers\\CheckoutController.cs",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Controllers\\CheckoutController.cs",
+              "RelativeToolTip": "MenFashionProject\\Controllers\\CheckoutController.cs",
+              "ViewState": "AgIAAMEAAAAAAAAAAAAswNMAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-28T11:54:56.937Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "MenFashionProject\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "MenFashionProject\\Areas\\Admin\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAADYBAAAAAAAAAAAswGcBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-29T06:22:46.684Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "OrderDetail.cs",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Models\\OrderDetail.cs",
+              "RelativeDocumentMoniker": "MenFashionProject\\Models\\OrderDetail.cs",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Models\\OrderDetail.cs",
+              "RelativeToolTip": "MenFashionProject\\Models\\OrderDetail.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-30T13:53:57.569Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ProductAttribute.cs",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Models\\ProductAttribute.cs",
+              "RelativeDocumentMoniker": "MenFashionProject\\Models\\ProductAttribute.cs",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Models\\ProductAttribute.cs",
+              "RelativeToolTip": "MenFashionProject\\Models\\ProductAttribute.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-29T06:24:35.014Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Views\\checkout\\Index.cshtml",
+              "RelativeDocumentMoniker": "MenFashionProject\\Views\\checkout\\Index.cshtml",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Views\\checkout\\Index.cshtml",
+              "RelativeToolTip": "MenFashionProject\\Views\\checkout\\Index.cshtml",
+              "ViewState": "AgIAAK4AAAAAAAAAAAAswN8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-30T13:38:54.504Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Views\\Product\\Index.cshtml",
+              "RelativeDocumentMoniker": "MenFashionProject\\Views\\Product\\Index.cshtml",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Views\\Product\\Index.cshtml",
+              "RelativeToolTip": "MenFashionProject\\Views\\Product\\Index.cshtml",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-29T07:52:32.116Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Discount.cshtml",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Views\\Product\\Discount.cshtml",
+              "RelativeDocumentMoniker": "MenFashionProject\\Views\\Product\\Discount.cshtml",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Views\\Product\\Discount.cshtml",
+              "RelativeToolTip": "MenFashionProject\\Views\\Product\\Discount.cshtml",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-29T07:52:36.035Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Areas\\Admin\\Views\\Product\\Create.cshtml",
+              "RelativeDocumentMoniker": "MenFashionProject\\Areas\\Admin\\Views\\Product\\Create.cshtml",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Areas\\Admin\\Views\\Product\\Create.cshtml",
+              "RelativeToolTip": "MenFashionProject\\Areas\\Admin\\Views\\Product\\Create.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAADwvyIAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-29T08:07:48.985Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "product.css",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\wwwroot\\css\\admin\\product.css",
+              "RelativeDocumentMoniker": "MenFashionProject\\wwwroot\\css\\admin\\product.css",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\wwwroot\\css\\admin\\product.css",
+              "RelativeToolTip": "MenFashionProject\\wwwroot\\css\\admin\\product.css",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAUwHIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-01-30T13:26:57.292Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "ProductImage.cs",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Models\\ProductImage.cs",
+              "RelativeDocumentMoniker": "MenFashionProject\\Models\\ProductImage.cs",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Models\\ProductImage.cs",
+              "RelativeToolTip": "MenFashionProject\\Models\\ProductImage.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-29T06:24:43.584Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Attributes.cshtml",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Areas\\Admin\\Views\\Product\\Attributes.cshtml",
+              "RelativeDocumentMoniker": "MenFashionProject\\Areas\\Admin\\Views\\Product\\Attributes.cshtml",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Areas\\Admin\\Views\\Product\\Attributes.cshtml",
+              "RelativeToolTip": "MenFashionProject\\Areas\\Admin\\Views\\Product\\Attributes.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEkAAABoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-29T07:08:46.893Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Post.cs",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Models\\Post.cs",
+              "RelativeDocumentMoniker": "MenFashionProject\\Models\\Post.cs",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Models\\Post.cs",
+              "RelativeToolTip": "MenFashionProject\\Models\\Post.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-30T13:22:17.485Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Areas\\Admin\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "MenFashionProject\\Areas\\Admin\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Areas\\Admin\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "MenFashionProject\\Areas\\Admin\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAAwCMAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-28T11:34:31.743Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "product.css",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\wwwroot\\css\\product.css",
+              "RelativeDocumentMoniker": "MenFashionProject\\wwwroot\\css\\product.css",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\wwwroot\\css\\product.css",
+              "RelativeToolTip": "MenFashionProject\\wwwroot\\css\\product.css",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAAwIMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-01-29T08:05:36.265Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Areas\\Admin\\Views\\Product\\Edit.cshtml",
+              "RelativeDocumentMoniker": "MenFashionProject\\Areas\\Admin\\Views\\Product\\Edit.cshtml",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Areas\\Admin\\Views\\Product\\Edit.cshtml",
+              "RelativeToolTip": "MenFashionProject\\Areas\\Admin\\Views\\Product\\Edit.cshtml",
+              "ViewState": "AgIAAHgAAAAAAAAAAAAAAJkAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-29T08:07:57.875Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "EditAttribute.cshtml",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Areas\\Admin\\Views\\Product\\EditAttribute.cshtml",
+              "RelativeDocumentMoniker": "MenFashionProject\\Areas\\Admin\\Views\\Product\\EditAttribute.cshtml",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Areas\\Admin\\Views\\Product\\EditAttribute.cshtml",
+              "RelativeToolTip": "MenFashionProject\\Areas\\Admin\\Views\\Product\\EditAttribute.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-29T07:13:19.653Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Areas\\Admin\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "MenFashionProject\\Areas\\Admin\\Controllers\\OrderController.cs",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Areas\\Admin\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "MenFashionProject\\Areas\\Admin\\Controllers\\OrderController.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAAowGoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-28T12:49:27.23Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "MenFashionProject\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "MenFashionProject\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAHIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-28T11:37:23.597Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "MenFashionProject\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "MenFashionProject\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAowG0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-28T11:27:47.71Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "MenFashionProject\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "MenFashionProject\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAYwF4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-28T06:31:07.848Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "VoucherAdminController.cs",
+              "DocumentMoniker": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Areas\\Admin\\Controllers\\VoucherAdminController.cs",
+              "RelativeDocumentMoniker": "MenFashionProject\\Areas\\Admin\\Controllers\\VoucherAdminController.cs",
+              "ToolTip": "D:\\K22CNT-TTTN-LT.Quan\\K22CNT1-TTTN\\MenFashionProject\\MenFashionProject\\Areas\\Admin\\Controllers\\VoucherAdminController.cs",
+              "RelativeToolTip": "MenFashionProject\\Areas\\Admin\\Controllers\\VoucherAdminController.cs",
+              "ViewState": "AgIAAFMAAAAAAAAAAAAswIQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T08:30:31.711Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+﻿@model List<MenFashionProject.Models.Order>
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card bg-balance shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title text-muted">Tổng Doanh Thu</h5>
+                        <p class="stat-number text-dark">@(((decimal)ViewBag.TotalRevenue).ToString("#,##0")) <small>đ</small></p>
+                    </div>
+                    <i class="fa-solid fa-dollar-sign fs-1 opacity-25 text-dark"></i>
+                </div>
+            </div>
+            <div class="card-footer-detail bg-light text-dark text-center border-top">
+                Số dư hệ thống
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card bg-yellow shadow-sm">
+            <div class="card-body text-white">
+                <div class="d-flex justify-content-between text-dark">
+                    <div>
+                        <h5 class="card-title opacity-75">Đơn hàng</h5>
+                        <p class="stat-number">@ViewBag.TotalOrders</p>
+                    </div>
+                    <i class="fa-solid fa-cart-shopping fs-1 opacity-25"></i>
+                </div>
+            </div>
+            <a href="/Admin/Order" class="card-footer-detail text-dark border-top">Chi tiết <i class="fa-solid fa-circle-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card bg-cyan shadow-sm">
+            <div class="card-body text-white">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title opacity-75">Sản phẩm</h5>
+                        <p class="stat-number">@ViewBag.TotalProducts</p>
+                    </div>
+                    <i class="fa-solid fa-shirt fs-1 opacity-25"></i>
+                </div>
+            </div>
+            <a href="/Admin/Product" class="card-footer-detail text-white">Chi tiết <i class="fa-solid fa-circle-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card bg-purple shadow-sm text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="card-title opacity-75">Khách hàng</h5>
+                        <p class="stat-number">@ViewBag.TotalCustomers</p>
+                    </div>
+                    <i class="fa-solid fa-users fs-1 opacity-25"></i>
+                </div>
+            </div>
+            <a href="/Admin/Customer" class="card-footer-detail text-white">Chi tiết <i class="fa-solid fa-circle-arrow-right"></i></a>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-info text-white fw-bold">
+                THỐNG KÊ DOANH THU THEO DANH MỤC
+            </div>
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-5">
+                        <div style="height: 300px;">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <table class="table table-hover border">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th>Danh mục</th>
+                                    <th class="text-end">Tổng cộng</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    var names = ViewBag.CategoryNames as List<string>;
+                                    var values = ViewBag.CategoryValues as List<decimal>;
+                                    for (int i = 0; i < names.Count; i++)
+                                    {
+                                        <tr>
+                                            <td><i class="fa-solid fa-square me-2" style="color: @(GetColor(i))"></i> @names[i]</td>
+                                            <td class="text-end fw-bold">@values[i].ToString("#,##0") đ</td>
+                                        </tr>
+                                    }
+                                }
+                                <tr class="table-info">
+                                    <td class="fw-bold">TỔNG DOANH THU</td>
+                                    <td class="text-end fw-bold text-danger">@(((decimal)ViewBag.TotalRevenue).ToString("#,##0")) đ</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('categoryChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: @Html.Raw(Json.Serialize(ViewBag.CategoryNames)),
+                datasets: [{
+                    data: @Html.Raw(Json.Serialize(ViewBag.CategoryValues)),
+                    backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#C9CBCF']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    </script>
+}
+
+@functions {
+    // Hàm phụ trợ tạo màu cho bảng đồng nhất với biểu đồ
+    string GetColor(int index)
+    {
+        string[] colors = { "#FF6384", "#36A2EB", "#FFCE56", "#4BC0C0", "#9966FF", "#C9CBCF" };
+        return colors[index % colors.Length];
+    }
+}

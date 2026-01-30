@@ -1,0 +1,490 @@
+﻿@model IEnumerable<MenFashionProject.Models.Product>
+
+@{
+    ViewData["Title"] = "Trang chủ";
+    var categories = ViewBag.Categories as List<MenFashionProject.Models.Category> ?? new List<MenFashionProject.Models.Category>();
+}
+
+@* --- BANNER SLIDER (FULL HEIGHT FIX) --- *@
+<div class="container-fluid p-0 mb-5">
+    @* Dùng container-fluid p-0 để banner tràn màn hình nếu muốn *@
+    <div id="carouselExampleControls"
+         class="carousel slide banner-premium"
+         data-bs-ride="carousel"
+         data-bs-interval="4500">
+
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="3"></button>
+        </div>
+
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="banner-overlay"></div>
+                <img src="~/images/banner11.jpg" class="d-block w-100 banner-img" alt="Banner 1">
+                <div class="carousel-caption banner-content">
+                    <h2 class="banner-title display-4 fw-bold">PHONG CÁCH LỊCH LÃM</h2>
+                    <p class="banner-desc fs-5">Bộ sưu tập thời trang nam mới nhất 2025</p>
+                    <a href="#new-arrival" class="btn btn-light fw-bold px-4 rounded-pill mt-3">Khám phá ngay</a>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="banner-overlay"></div>
+                <img src="~/images/banner12.jpg" class="d-block w-100 banner-img" alt="Banner 2">
+                <div class="carousel-caption banner-content">
+                    <h2 class="banner-title display-4 fw-bold">ĐẲNG CẤP DOANH NHÂN</h2>
+                    <p class="banner-desc fs-5">Vest & sơ mi cao cấp cho quý ông</p>
+                    <a href="#" class="btn btn-outline-light fw-bold px-4 rounded-pill mt-3">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="banner-overlay"></div>
+                <img src="~/images/banner3.jpg" class="d-block w-100 banner-img" alt="Banner 3">
+                <div class="carousel-caption banner-content">
+                    <span class="badge bg-danger fs-6 mb-3 px-3 py-2">SALE OFF 50%</span>
+                    <h2 class="banner-title display-4 fw-bold text-warning">SIÊU SALE GIỮA THÁNG</h2>
+                     
+                    <p class="banner-desc fs-5 mb-4">
+                        Nhập mã <span class="bg-white text-danger px-2 py-1 rounded fw-bold mx-1">MEN50OFF</span>
+                        giảm ngay 50% cho đơn từ 800k
+                    </p>
+
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="#new-arrival" class="btn btn-danger btn-lg fw-bold px-4 rounded-pill shadow">
+                            Săn Deal Ngay
+                        </a>
+
+                        <button class="btn btn-light btn-lg fw-bold px-4 rounded-pill text-danger shadow"
+                                onclick="navigator.clipboard.writeText('MEN50OFF'); alert('Đã sao chép mã: MEN50OFF thành công!');">
+                            <i class="fa-regular fa-copy me-2"></i>Copy Mã
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="banner-overlay"></div>
+                <img src="~/images/banner4.jpg" class="d-block w-100 banner-img" alt="Banner 4">
+                <div class="carousel-caption banner-content text-end pe-5">
+                    <h2 class="banner-title display-4 fw-bold">NĂNG ĐỘNG & CÁ TÍNH</h2>
+                    <p class="banner-desc fs-5">Streetwear Collection - Bứt phá giới hạn</p>
+                    <a href="#" class="btn btn-light fw-bold px-4 rounded-pill mt-3 text-dark">Mua ngay</a>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</div>
+<section class="about-shop py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <div class="about-img-wrapper position-relative">
+                    <img src="~/images/10namkn.jpg"
+                         alt="About Men Store" class="img-fluid rounded-4 shadow-lg">
+                    <div class="about-experience bg-danger text-white p-3 rounded-3 position-absolute bottom-0 end-0 m-3 shadow">
+                        <span class="fw-bold fs-4">10+</span>
+                        <p class="small m-0">Năm Kinh Nghiệm</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 ps-lg-5">
+                <h6 class="text-danger fw-bold text-uppercase mb-2">Về chúng tôi</h6>
+                <h2 class="fw-bold mb-4 display-6">MEN.STORE - ĐỊNH HÌNH PHONG CÁCH PHÁI MẠNH</h2>
+                <p class="text-secondary mb-4" style="text-align: justify;">
+                    Chào mừng bạn đến với <strong>MEN.STORE</strong>, điểm đến lý tưởng cho những quý ông hiện đại.
+                    Chúng tôi không chỉ bán quần áo, chúng tôi mang đến một phong cách sống. Với sứ mệnh giúp phái mạnh
+                    tự tin hơn trong mọi khoảnh khắc, từng thiết kế của chúng tôi đều được chăm chút tỉ mỉ từ
+                    chất liệu đến form dáng.
+                </p>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <i class="fa-solid fa-circle-check text-danger me-2"></i>
+                            <span class="fw-semibold">Chất liệu cao cấp</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <i class="fa-solid fa-circle-check text-danger me-2"></i>
+                            <span class="fw-semibold">Thiết kế độc quyền</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <i class="fa-solid fa-circle-check text-danger me-2"></i>
+                            <span class="fw-semibold">Hỗ trợ 24/7</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center">
+                            <i class="fa-solid fa-circle-check text-danger me-2"></i>
+                            <span class="fw-semibold">Giao hàng hỏa tốc</span>
+                        </div>
+                    </div>
+                </div>
+                <a asp-controller="Home" asp-action="About" class="btn btn-dark btn-lg px-4 rounded-pill shadow-sm">Tìm hiểu thêm</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* --- XU HƯỚNG MUA SẮM (Dùng link ảnh trực tuyến để hiện ngay) --- *@
+<div class="container mb-5 mt-5">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+        <h3 class="fw-bold text-uppercase m-0" style="letter-spacing: 1px;">Xu hướng mua sắm</h3>
+        <a href="/Product" class="text-dark text-decoration-none border-bottom border-dark small fw-bold">Khám phá tất cả</a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-6 col-md-3">
+            <div class="trending-item">
+                <a href="/?categoryIds=1026,1006,1010#new-arrival" class="text-decoration-none">
+                    <div class="trending-img-wrapper rounded-3 overflow-hidden mb-3">
+                        <img src="~/images/combo1.jpg"
+                             class="img-fluid w-100" alt="Thời trang công sở">
+                    </div>
+                    <h5 class="fw-bold text-dark text-uppercase mb-1">Phong Cách Công Sở</h5>
+                    <p class="small text-secondary mb-0">Sơ mi, Quần âu, Vest lịch lãm</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="trending-item">
+                <a href="/?categoryIds=1008,1007,1014#new-arrival" class="text-decoration-none">
+                    <div class="trending-img-wrapper rounded-3 overflow-hidden mb-3">
+                        <img src="~/images/combo2.jpg"
+                             class="img-fluid w-100" alt="Thời trang dạo phố">
+                    </div>
+                    <h5 class="fw-bold text-dark text-uppercase mb-1">Trẻ Trung & Dạo Phố</h5>
+                    <p class="small text-secondary mb-0">Áo thun, Polo, Jean năng động</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="trending-item">
+                <a href="/?categoryIds=1023,1022,1024#new-arrival" class="text-decoration-none">
+                    <div class="trending-img-wrapper rounded-3 overflow-hidden mb-3">
+                        <img src="~/images/giay1.jpg"
+                             class="img-fluid w-100" alt="Giày dép nam">
+                    </div>
+                    <h5 class="fw-bold text-dark text-uppercase mb-1">Giày Dép Nam</h5>
+                    <p class="small text-secondary mb-0">Sneaker, Giày tây, Sandal</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="trending-item">
+                <a href="/?categoryIds=1017,1018,1019#new-arrival" class="text-decoration-none">
+                    <div class="trending-img-wrapper rounded-3 overflow-hidden mb-3">
+                        <img src="~/images/thatlung1.jpg"
+                             class="img-fluid w-100" alt="Phụ kiện nam">
+                    </div>
+                    <h5 class="fw-bold text-dark text-uppercase mb-1">Phụ Kiện Cao Cấp</h5>
+                    <p class="small text-secondary mb-0">Thắt lưng, Ví da, Cà vạt</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container mb-5" id="new-arrival">
+    <div class="row">
+        <div class="col-md-12">
+            @* Đổi từ col-md-9 sang col-md-12 *@
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    @if (!string.IsNullOrEmpty(ViewBag.SearchString) || !string.IsNullOrEmpty(ViewBag.CategoryIds))
+                    {
+                        <h4 class="fw-bold text-uppercase text-danger">Kết quả tìm kiếm</h4>
+                    }
+                    else
+                    {
+                        <h4 class="fw-bold text-uppercase">Sản phẩm mới nhất</h4>
+                    }
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    @if (!string.IsNullOrEmpty(ViewBag.SearchString))
+                    {
+                        <span class="badge bg-light text-dark border">Từ khóa: @ViewBag.SearchString <a href="/" class="ms-1 text-danger">x</a></span>
+                    }
+                    <span class="text-secondary small">Tìm thấy @Model.Count() sản phẩm</span>
+                </div>
+            </div>
+
+            <div class="row">
+                @if (!Model.Any())
+                {
+                    <div class="col-12 text-center py-5">
+                        <i class="fa-solid fa-box-open fs-1 text-secondary mb-3"></i>
+                        <p>Không tìm thấy sản phẩm nào phù hợp.</p>
+                        <a href="/" class="btn btn-outline-dark">Quay lại trang chính</a>
+                    </div>
+                }
+                else
+                {
+                    foreach (var item in Model)
+                    {
+                        // Đổi col-md-4 thành col-md-3 để hiển thị 4 sản phẩm trên 1 hàng cho đẹp khi không còn sidebar
+                        <div class="col-6 col-md-4 col-lg-3 col-xl-3 mb-4">
+                            <div class="card h-100 border-0 shadow-sm product-card">
+                                <a asp-controller="Product" asp-action="Details" asp-route-id="@item.ProductId" class="position-relative overflow-hidden">
+                                    <img src="~/images/@(item.Image ?? "no-image.png")" class="card-img-top"
+                                         style="height: 280px; object-fit: cover; transition: transform 0.3s;">
+
+                                    @if (item.PriceSale > 0)
+                                    {
+                                        <span class="position-absolute top-0 start-0 bg-danger text-white small px-2 py-1 m-2 rounded">
+                                            SALE
+                                        </span>
+                                    }
+                                </a>
+
+                                <div class="card-body text-center">
+                                    <h6 class="card-title text-truncate">
+                                        <a asp-controller="Product" asp-action="Details" asp-route-id="@item.ProductId"
+                                           class="text-decoration-none text-dark fw-bold">
+                                            @item.ProductName
+                                        </a>
+                                    </h6>
+
+                                    <div class="mt-2">
+                                        @if (item.PriceSale.HasValue && item.PriceSale > 0)
+                                        {
+                                            <span class="text-danger fw-bold me-2">
+                                                @item.PriceSale.Value.ToString("#,##0") đ
+                                            </span>
+                                            <small class="text-muted text-decoration-line-through">
+                                                @item.Price.ToString("#,##0") đ
+                                            </small>
+                                        }
+                                        else
+                                        {
+                                            <span class="fw-bold">
+                                                @item.Price.ToString("#,##0") đ
+                                            </span>
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="card-footer bg-white border-top-0 d-grid">
+                                    <a asp-controller="Product" asp-action="Details" asp-route-id="@item.ProductId"
+                                       class="btn btn-outline-dark btn-sm">
+                                        Xem chi tiết
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+        </div>
+
+        @if (ViewBag.TotalPages > 1)
+        {
+            int current = ViewBag.CurrentPage;
+            int total = ViewBag.TotalPages;
+
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center pagination-circle">
+                    @* Code phân trang giữ nguyên như cũ *@
+                    @if (current > 1)
+                    {
+                        <li class="page-item"><a class="page-link" href="?page=1">&laquo;</a></li>
+                    }
+                    @if (current > 1)
+                    {
+                        <li class="page-item"><a class="page-link" href="?page=@(current - 1)">&#8249;</a></li>
+                    }
+
+                    <li class="page-item @(current == 1 ? "active" : "")"><a class="page-link" href="?page=1">1</a></li>
+
+                    @if (current > 3)
+                    {
+                        <li class="page-item disabled"><span class="page-link">...</span></li>
+                    }
+
+                    @for (int i = Math.Max(2, current - 1); i <= Math.Min(total - 1, current + 1); i++)
+                    {
+                        if (i == 1 || i == total) continue;
+                        <li class="page-item @(i == current ? "active" : "")"><a class="page-link" href="?page=@i">@i</a></li>
+                    }
+
+                    @if (current < total - 2)
+                    {
+                        <li class="page-item disabled"><span class="page-link">...</span></li>
+                    }
+
+                    @if (total > 1)
+                    {
+                        <li class="page-item @(current == total ? "active" : "")"><a class="page-link" href="?page=@total">@total</a></li>
+                    }
+
+                    @if (current < total)
+                    {
+                        <li class="page-item"><a class="page-link" href="?page=@(current + 1)">&#8250;</a></li>
+                    }
+                </ul>
+            </nav>
+        }
+    </div>
+
+    <section class="team-section py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="text-danger fw-bold text-uppercase">Đội Ngũ</h6>
+                <h2 class="fw-bold">NHỮNG NGƯỜI TẠO NÊN PHONG CÁCH</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm team-card">
+                        <div class="team-img-box">
+                            <img src="~/images/lethanhquan.jpg" class="card-img-top" alt="Founder">
+                        </div>
+                        <div class="card-body text-center">
+                            <h5 class="fw-bold mb-1">Lê Thanh Quan</h5>
+                            <p class="text-secondary small mb-3">Founder & Stylist</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm team-card active">
+                        <div class="team-img-box">
+                            <img src="~/images/tranminhnam.jpg" class="card-img-top" alt="Manager">
+                        </div>
+                        <div class="card-body text-center">
+                            <h5 class="fw-bold mb-1">Trần Minh Nam</h5>
+                            <p class="text-secondary small mb-3">Store Manager</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm team-card">
+                        <div class="team-img-box">
+                            <img src="~/images/phamhoangduc.jpg" class="card-img-top" alt="Consultant">
+                        </div>
+                        <div class="card-body text-center">
+                            <h5 class="fw-bold mb-1">Phạm Hoàng Đức</h5>
+                            <p class="text-secondary small mb-3">Fashion Consultant</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<section class="testimonials py-5">
+    <div class="container text-center">
+        <h6 class="text-danger fw-bold text-uppercase mb-2">Đánh giá</h6>
+        <h2 class="fw-bold mb-5">KHÁCH HÀNG NÓI GÌ VỀ CHÚNG TÔI?</h2>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="testimonial-item p-4 border rounded-4 shadow-sm h-100">
+                    <div class="text-warning mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="fst-italic text-secondary">"Quần áo ở đây rất chất lượng, vải mặc mát và cực kỳ tôn dáng. Tôi sẽ ủng hộ shop dài dài!"</p>
+                    <div class="d-flex align-items-center justify-content-center mt-4">
+                        <img src="https://i.pravatar.cc/50?u=1" class="rounded-circle me-3" alt="Client">
+                        <div class="text-start">
+                            <h6 class="mb-0 fw-bold">Anh Tuấn</h6>
+                            <small class="text-muted">Khách hàng thân thiết</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial-item p-4 border rounded-4 shadow-sm h-100 bg-dark text-white">
+                    <div class="text-warning mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="fst-italic opacity-75">"Dịch vụ giao hàng rất nhanh, đóng gói chỉn chu như một món quà. Rất hài lòng với cách làm việc của shop."</p>
+                    <div class="d-flex align-items-center justify-content-center mt-4">
+                        <img src="https://i.pravatar.cc/50?u=2" class="rounded-circle me-3" alt="Client">
+                        <div class="text-start">
+                            <h6 class="mb-0 fw-bold text-white">Quốc Bảo</h6>
+                            <small class="opacity-50">Doanh nhân</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial-item p-4 border rounded-4 shadow-sm h-100">
+                    <div class="text-warning mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="fst-italic text-secondary">"Đội ngũ nhân viên tư vấn rất nhiệt tình, giúp mình chọn được bộ suit cực kỳ ưng ý để đi tiệc."</p>
+                    <div class="d-flex align-items-center justify-content-center mt-4">
+                        <img src="https://i.pravatar.cc/50?u=3" class="rounded-circle me-3" alt="Client">
+                        <div class="text-start">
+                            <h6 class="mb-0 fw-bold">Hoàng Nam</h6>
+                            <small class="text-muted">Người mẫu ảnh</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Lấy các tham số từ URL
+            const urlParams = new URLSearchParams(window.location.search);
+
+            // Các điều kiện kích hoạt cuộn trang:
+            // Có từ khóa tìm kiếm, có lọc danh mục, hoặc đang ở trang > 1
+            const shouldScroll = urlParams.has('searchString') ||
+                                 urlParams.has('categoryIds') ||
+                                 urlParams.has('categoryId') ||
+                                 urlParams.has('page');
+
+            if (shouldScroll) {
+                const target = document.getElementById('new-arrival');
+                if (target) {
+                    // Tính toán vị trí trừ đi khoảng cách của navbar cố định (fixed-top)
+                    const offset = 100;
+                    const bodyRect = document.body.getBoundingClientRect().top;
+                    const elementRect = target.getBoundingClientRect().top;
+                    const elementPosition = elementRect - bodyRect;
+                    const offsetPosition = elementPosition - offset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth' // Cuộn mượt mà
+                    });
+                }
+            }
+        });
+    </script>
+}

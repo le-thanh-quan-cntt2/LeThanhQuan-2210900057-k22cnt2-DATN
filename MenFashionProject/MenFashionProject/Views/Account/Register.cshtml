@@ -1,0 +1,59 @@
+﻿@model MenFashionProject.Models.User
+@{
+    ViewData["Title"] = "Đăng Ký - Men Store";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/register.css" asp-append-version="true" />
+}
+
+<div class="login-wrapper-canifa">
+    <div class="login-card-canifa">
+        <button type="button" class="btn-close-custom" onclick="window.history.back();">×</button>
+
+        <div class="auth-banner">
+            <img src="~/images/Slide55.jpg" alt="Membership Benefits" class="banner-img-only">
+        </div>
+
+        <div class="auth-form-body">
+            <h2 class="form-title">ĐĂNG KÝ</h2>
+            <p class="form-subtitle">Trở thành thành viên của  Men Fashion để nhận những ưu đãi độc quyền và quản lý đơn hàng dễ dàng hơn.</p>
+
+            <div asp-validation-summary="All" class="text-danger mb-3 small"></div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger py-2 small text-center">
+                    @ViewBag.Error
+                </div>
+            }
+
+            <form asp-action="Register" method="post">
+                <div class="mb-3">
+                    <input asp-for="FullName" class="form-control canifa-input" placeholder="Họ và tên của bạn" required />
+                </div>
+
+                <div class="mb-3">
+                    <input asp-for="Email" type="email" class="form-control canifa-input" placeholder="Địa chỉ Email" required />
+                </div>
+
+                <div class="mb-4">
+                    <input asp-for="Password" type="password" class="form-control canifa-input" placeholder="Mật khẩu (ít nhất 6 ký tự)" required />
+                </div>
+
+                <button type="submit" class="btn btn-continue w-100">ĐĂNG KÝ NGAY</button>
+
+                <div class="register-navigation text-center mt-3">
+                    <span class="text-muted">Đã có tài khoản?</span>
+                    <a href="/Account/Login" class="btn-link-register">Đăng nhập ngay</a>
+                </div>
+
+                <p class="policy-text">
+                    * Khi ấn tiếp tục, bạn xác nhận đã đọc và đồng ý với
+                    <a asp-action="Terms" asp-controller="Account">Điều khoản dịch vụ</a>
+                    cùng <a asp-action="Privacy" asp-controller="Account">Chính sách bảo mật</a> của Cool Club.
+                </p>
+            </form>
+        </div>
+    </div>
+</div>

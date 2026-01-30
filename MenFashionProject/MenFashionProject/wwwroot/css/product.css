@@ -1,0 +1,132 @@
+﻿/* --- HIỆU ỨNG CARD SẢN PHẨM --- */
+.product-card img {
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05); /* Phóng to ảnh khi di chuột */
+}
+
+/* --- ĐÁNH GIÁ SAO (RATING) --- */
+.rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: start;
+}
+
+    .rating input {
+        display: none;
+    }
+
+    .rating label {
+        font-size: 30px;
+        color: #ccc;
+        cursor: pointer;
+        padding: 0 5px;
+    }
+
+        .rating input:checked ~ label,
+        .rating label:hover,
+        .rating label:hover ~ label {
+            color: #f39c12; /* Màu vàng cam */
+        }
+
+/* --- 1. CSS CHO NÚT CHỌN SIZE / MÀU --- */
+.option-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px; /* Khoảng cách giữa các nút */
+}
+
+.btn-option {
+    min-width: 45px; /* Chiều rộng tối thiểu để nút vuông vắn */
+    height: 40px;
+    border: 1px solid #e5e5e5; /* Viền xám nhạt */
+    background-color: #fff;
+    color: #333;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 15px;
+    border-radius: 4px; /* Bo góc nhẹ */
+}
+
+    /* Hiệu ứng khi di chuột vào */
+    .btn-option:hover {
+        border-color: #000;
+        color: #000;
+    }
+
+    /* [QUAN TRỌNG] Trạng thái ĐƯỢC CHỌN (Active) */
+    /* Class này sẽ được JS thêm vào khi bấm */
+    .btn-option.active {
+        background-color: #000 !important; /* Nền đen tuyệt đối */
+        color: #fff !important; /* Chữ trắng tuyệt đối */
+        border-color: #000 !important;
+        font-weight: bold;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Đổ bóng nhẹ */
+    }
+
+/* --- 2. CSS CHO LINK HƯỚNG DẪN CHỌN SIZE --- */
+.size-guide-link {
+    color: #555;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-underline-offset: 4px; /* Gạch chân cách xa chữ 1 chút cho đẹp */
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+    .size-guide-link:hover {
+        color: #000;
+        font-weight: 600;
+    }
+
+/* --- 3. CSS CHO MODAL VÀ BẢNG SIZE --- */
+.modal-header {
+    border-bottom: none; /* Bỏ viền dưới header modal */
+    padding-bottom: 0;
+}
+
+/* Bảng Size */
+.size-guide-table {
+    border: 1px solid #eee;
+}
+
+    .size-guide-table thead th {
+        background-color: #000; /* Đầu bảng màu đen */
+        color: #fff; /* Chữ trắng */
+        font-weight: 500;
+        text-transform: uppercase;
+        font-size: 13px;
+        text-align: center;
+        padding: 12px;
+        border: none;
+    }
+
+    .size-guide-table tbody td {
+        text-align: center;
+        vertical-align: middle;
+        padding: 12px;
+        color: #555;
+        border-color: #eee;
+    }
+        /* Cột đầu tiên (Size S, M, L...) in đậm */
+        .size-guide-table tbody td:first-child {
+            font-weight: bold;
+            color: #000;
+            background-color: #fafafa;
+        }
+
+/* Phần ghi chú Freesize */
+.freesize-box {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 30px;
+    border: 1px dashed #ccc;
+}
+
+</style >

@@ -1,0 +1,244 @@
+﻿/* ===== SUPPLIER MANAGEMENT ===== */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+    .page-header h4 {
+        font-weight: 700;
+        color: #2c3e50;
+    }
+
+/* Button add */
+.btn-add {
+    background: linear-gradient(135deg, #4e73df, #224abe);
+    border: none;
+    color: #fff;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 6px;
+}
+
+    .btn-add i {
+        margin-right: 5px;
+    }
+
+/* Card */
+.card {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Table */
+.table {
+    font-size: 14px;
+}
+
+    .table thead th {
+        text-transform: uppercase;
+        font-size: 13px;
+        font-weight: 600;
+        color: #6c757d;
+        background-color: #f8f9fc;
+        border-bottom: 1px solid #e3e6f0;
+    }
+
+    .table tbody tr {
+        transition: all 0.2s ease;
+    }
+
+        .table tbody tr:hover {
+            background-color: #f1f3f9;
+        }
+
+    /* Supplier name */
+    .table td.fw-bold {
+        color: #1f2937;
+    }
+
+    /* Contact info */
+    .table small {
+        color: #6b7280;
+    }
+
+/* Badge */
+.badge {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+/* Action buttons */
+.btn-outline-info,
+.btn-outline-danger {
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 13px;
+}
+
+    .btn-outline-info:hover {
+        background-color: #0dcaf0;
+        color: #fff;
+    }
+
+    .btn-outline-danger:hover {
+        background-color: #dc3545;
+        color: #fff;
+    }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .table thead {
+        display: none;
+    }
+
+    .table tr {
+        display: block;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .table td {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px;
+    }
+
+        .table td::before {
+            content: attr(data-label);
+            font-weight: 600;
+            color: #6b7280;
+        }
+}
+
+/* ===== EDIT SUPPLIER PAGE ===== */
+
+.container-fluid {
+    max-width: 1200px;
+}
+
+/* ===== TITLE ===== */
+.page-title {
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #1f2937;
+}
+
+/* ===== BREADCRUMB ===== */
+.breadcrumb {
+    background: none;
+    padding: 0;
+}
+
+    .breadcrumb a {
+        text-decoration: none;
+        color: #4e73df;
+        font-weight: 500;
+    }
+
+    .breadcrumb .active {
+        color: #6b7280;
+    }
+
+/* ===== CARD ===== */
+.card {
+    border-radius: 16px;
+    background: linear-gradient(180deg, #ffffff, #f9fafb);
+}
+
+.card-body {
+    padding: 30px;
+}
+
+/* ===== FORM LABEL ===== */
+.form-label {
+    font-size: 14px;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+/* ===== INPUT / SELECT / TEXTAREA ===== */
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    padding: 10px 14px;
+    font-size: 14px;
+    transition: all 0.25s ease;
+    background-color: #fff;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #4e73df;
+        box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.15);
+    }
+
+/* ===== TEXTAREA ===== */
+textarea.form-control {
+    resize: none;
+}
+
+/* ===== VALIDATION ===== */
+.text-danger {
+    font-size: 13px;
+}
+
+/* ===== BUTTONS ===== */
+.btn-info {
+    background: linear-gradient(135deg, #36b9cc, #258391);
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+    .btn-info:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(54, 185, 204, 0.35);
+    }
+
+.btn-outline-secondary {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+    .btn-outline-secondary:hover {
+        background-color: #f3f4f6;
+    }
+
+/* ===== FORM ROW SPACING ===== */
+.row > div {
+    margin-bottom: 5px;
+}
+
+/* ===== ANIMATION ===== */
+.card {
+    animation: fadeUp 0.5s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 20px;
+    }
+
+    .page-title {
+        font-size: 20px;
+    }
+}

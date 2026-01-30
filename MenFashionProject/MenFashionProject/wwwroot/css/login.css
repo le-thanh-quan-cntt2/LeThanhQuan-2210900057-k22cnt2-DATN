@@ -1,0 +1,131 @@
+﻿/* Container chứa card */
+.login-wrapper-canifa {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 0;
+}
+
+.login-card-canifa {
+    width: 100%;
+    max-width: 480px; /* Độ rộng chuẩn theo mẫu */
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Nút X đóng - chỉnh lại màu để nổi bật trên nền ảnh */
+.btn-close-custom {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #fff;
+    z-index: 10;
+    cursor: pointer;
+    text-shadow: 0 0 3px rgba(0,0,0,0.5); /* Tạo bóng để dễ thấy trên nền sáng */
+}
+
+/* Chỉnh lại Banner chỉ chứa ảnh */
+.auth-banner {
+    background-color: #8db4d6; /* Màu nền xanh trùng với màu ảnh */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: auto;
+}
+
+.banner-img-only {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* Form body */
+.auth-form-body {
+    padding: 30px 40px;
+    text-align: left;
+}
+
+.form-title {
+    font-weight: 800;
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: #333;
+}
+
+.form-subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.canifa-input {
+    height: 50px;
+    background-color: #f0f5ff; /* Màu nền input xanh nhạt như trong hình bạn gửi */
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+}
+
+.btn-continue {
+    background-color: #e9ecef;
+    color: #6c757d;
+    height: 50px;
+    font-weight: bold;
+    border: none;
+}
+
+    .btn-continue:hover {
+        background-color: #333;
+        color: #fff;
+    }
+
+.policy-text {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #999;
+}
+.register-navigation {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+    .register-navigation .text-muted {
+        color: #666 !important;
+    }
+
+.btn-link-register {
+    color: #333;
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 5px;
+    transition: all 0.2s;
+    border-bottom: 1px solid transparent;
+}
+
+    .btn-link-register:hover {
+        color: #000;
+        border-bottom: 1px solid #000; /* Hiệu ứng gạch chân khi di chuột vào */
+    }
+
+/* Tùy chỉnh thêm cho nút TIẾP TỤC nếu bạn muốn nó nổi bật hơn khi di chuột */
+.btn-continue {
+    background-color: #333; /* Chuyển thành màu đen mặc định cho giống nút Đăng nhập chính */
+    color: #fff;
+    height: 50px;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+    .btn-continue:hover {
+        background-color: #000;
+        opacity: 0.9;
+    }

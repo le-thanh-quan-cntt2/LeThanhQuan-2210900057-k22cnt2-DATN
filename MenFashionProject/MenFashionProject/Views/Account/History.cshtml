@@ -1,0 +1,175 @@
+﻿@model IEnumerable<MenFashionProject.Models.Order>
+@{
+    ViewData["Title"] = "Lịch sử mua hàng - Men Store";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Lấy thông tin từ ViewBag
+    decimal total = ViewBag.TotalSpent ?? 0;
+    string rank = ViewBag.Rank ?? "Member";
+    var user = ViewBag.User;
+
+    // Logic tính toán hạng và mục tiêu
+    decimal target = 0;
+    string nextRank = "";
+    string rankIcon = "fa-medal";
+
+    if (rank == "Member") { target = 2000000; nextRank = "Silver"; rankIcon = "fa-user-check"; }
+    else if (rank == "Silver") { target = 5000000; nextRank = "Gold"; rankIcon = "fa-award"; }
+    else if (rank == "Gold") { target = 10000000; nextRank = "Diamond"; rankIcon = "fa-crown"; }
+    else { target = total; nextRank = "Tối đa"; rankIcon = "fa-gem"; }
+
+    var percent = (target > 0) ? (total / target) * 100 : 100;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/policy.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+}
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="vip-card-premium mb-4">
+                <div class="card-glass-overlay"></div>
+                <div class="vip-card-content p-4">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <span class="text-uppercase small fw-bold text-white-50" style="letter-spacing: 2px;">Membership Card</span>
+                            <h4 class="fw-bold text-white mt-1 mb-0">@user?.FullName</h4>
+                        </div>
+                        <div class="gold-glow">
+                            <i class="fa-solid @rankIcon fs-1"></i>
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <div class="d-flex justify-content-between align-items-end mb-2">
+                            <div class="rank-badge-main">
+                                <span class="badge bg-warning text-dark px-3 py-2 fw-bold" style="border-radius: 8px;">
+                                    <i class="fa-solid fa-star me-1"></i> @rank.ToUpper()
+                                </span>
+                            </div>
+                            <div class="text-end">
+                                <span class="extra-small text-white-50 d-block text-uppercase">Tổng tích lũy</span>
+                                <span class="fw-bold text-white fs-5">@total.ToString("N0") <small>đ</small></span>
+                            </div>
+                        </div>
+
+                        <div class="progress custom-progress mb-2">
+                            <div class="progress-bar bg-warning shadow-glow"
+                                 role="progressbar"
+                                 style="width: @(percent > 100 ? 100 : percent)%"></div>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <span class="text-white-50 extra-small">
+                                @(percent >= 100 ? "Bạn đã đạt hạng cao nhất" : $"{Math.Round(percent, 0)}% tới {nextRank}")
+                            </span>
+                            <span class="text-white-50 extra-small">Mục tiêu: @target.ToString("N0") đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="list-group shadow-sm border-0 rounded-4 overflow-hidden side-menu">
+                <a href="/Account/History" class="list-group-item list-group-item-action border-0 py-3 active">
+                    <i class="fa-solid fa-clock-rotate-left me-3"></i>Lịch sử mua hàng
+                </a>
+                <a href="/Account/Profile" class="list-group-item list-group-item-action border-0 py-3">
+                    <i class="fa-solid fa-id-card me-3"></i>Thông tin tài khoản
+                </a>
+                <a href="/Account/Logout" class="list-group-item list-group-item-action border-0 py-3 text-danger">
+                    <i class="fa-solid fa-right-from-bracket me-3"></i>Đăng xuất
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h4 class="fw-bold m-0 text-dark">ĐƠN HÀNG CỦA TÔI</h4>
+                    <p class="text-muted small mb-0">Quản lý và theo dõi các giao dịch của bạn</p>
+                </div>
+                <span class="badge bg-dark rounded-pill px-3">@Model.Count() đơn hàng</span>
+            </div>
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0 custom-table">
+                            <thead>
+                                <tr>
+                                    <th class="ps-4">Mã đơn</th>
+                                    <th>Ngày đặt</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Trạng thái</th>
+                                    <th class="text-end pe-4">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="order-row">
+                                        <td class="ps-4">
+                                            <span class="fw-bold text-dark">#@item.Code</span>
+                                        </td>
+                                        <td class="text-secondary small">
+                                            @item.CreatedDate?.ToString("dd/MM/yyyy HH:mm")
+                                        </td>
+                                        <td>
+                                            <span class="fw-bold text-dark">@((item.TotalAmount ?? 0).ToString("N0")) đ</span>
+                                        </td>
+                                        <td>
+                                            @switch (item.Status)
+                                            {
+                                                case 1:
+                                                    <span class="badge-soft badge-soft-secondary">Chờ xác nhận</span>
+                                                    break;
+                                                case 2:
+                                                    <span class="badge-soft badge-soft-info">Đang đóng gói</span>
+                                                    break;
+                                                case 3:
+                                                    <span class="badge-soft badge-soft-primary">Đang giao hàng</span>
+                                                    break;
+                                                case 4:
+                                                    <span class="badge-soft badge-soft-success">Hoàn thành</span>
+                                                    <div class="mt-1">
+                                                        <a href="/Account/OrderDetails/@item.OrderId" class="extra-small text-warning text-decoration-none fw-bold animation-pulse">
+                                                            <i class="fa-solid fa-star me-1"></i>Đánh giá ngay
+                                                        </a>
+                                                    </div>
+                                                    break;
+                                                default:
+                                                    <span class="badge-soft badge-soft-danger">Đã hủy</span>
+                                                    break;
+                                            }
+                                        </td>
+                                        <td class="text-end pe-4">
+                                            <a href="/Account/OrderDetails/@item.OrderId" class="btn btn-dark btn-sm rounded-pill px-3 hover-lift shadow-sm">
+                                                Chi tiết
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5 bg-white shadow-sm rounded-4 mt-2">
+                    <div class="empty-state-icon mb-4">
+                        <i class="fa-solid fa-box-open text-light" style="font-size: 100px;"></i>
+                    </div>
+                    <h5 class="text-dark fw-bold">Chưa có đơn hàng nào</h5>
+                    <p class="text-muted small px-5 mx-lg-5">Bạn chưa thực hiện bất kỳ giao dịch nào. Hãy bắt đầu trải nghiệm mua sắm cùng Men Store!</p>
+                    <a href="/" class="btn btn-dark btn-lg rounded-pill px-5 mt-3 shadow-sm hover-lift">
+                        MUA SẮM NGAY
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

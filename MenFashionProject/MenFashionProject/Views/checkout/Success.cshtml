@@ -1,0 +1,93 @@
+﻿@model MenFashionProject.Models.Order
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+
+    // 1. Thông tin cấu hình
+    string bankId = "MB";
+    string accountNo = "0357695529";
+    string accountName = "LE THANH QUAN";
+
+    // 2. Xử lý số tiền và nội dung để không bị lỗi URL
+    // Ép kiểu về long để mất phần thập phân (VND không dùng số lẻ)
+    long amountValue = (long)Math.Round(Model.TotalAmount ?? 0);
+    string description = $"THANH TOAN DON HANG {Model.Code}";
+    string encodedDesc = Uri.EscapeDataString(description);
+
+    // 3. Tạo link QR (Sử dụng template 'qr_only' hoặc 'compact2')
+    string qrUrl = $"https://img.vietqr.io/image/{bankId}-{accountNo}-compact2.png?amount={amountValue}&addInfo={encodedDesc}&accountName={Uri.EscapeDataString(accountName)}";
+}
+
+<div class="container py-5 text-center">
+    <div class="mb-4">
+        <i class="fa-solid fa-circle-check text-success" style="font-size: 80px;"></i>
+    </div>
+    <h2 class="fw-bold text-uppercase">Đặt hàng thành công!</h2>
+    <p class="text-secondary">Cảm ơn bạn đã tin tưởng <strong>MEN.STORE</strong>. Mã đơn hàng của bạn là: <strong class="text-danger">#@Model.Code</strong></p>
+
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6">
+            @if (Model.PaymentMethod == 2)
+            {
+                <div class="card shadow-sm border-0 p-4">
+                    <h5 class="fw-bold text-primary mb-3">
+                        <i class="fa-solid fa-qrcode me-2"></i>Thanh toán chuyển khoản QR
+                    </h5>
+                    <p class="small text-muted">Mẹo: <strong>Chụp màn hình</strong> hoặc <strong>Nhấn giữ ảnh QR</strong> để lưu lại, sau đó mở App Ngân hàng để quét.</p>
+
+                    <div class="bg-white p-3 d-inline-block border rounded mb-3 shadow-sm">
+                        @* Thêm thuộc tính download để hỗ trợ lưu ảnh *@
+                        <img src="@qrUrl" alt="Mã QR Thanh Toán" class="img-fluid" style="max-width: 280px;">
+                    </div>
+
+                    <div class="text-start bg-light p-3 rounded border">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small text-muted">Chủ tài khoản:</span>
+                            <span class="small fw-bold">@accountName</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small text-muted">Số tiền:</span>
+                            <span class="small fw-bold text-danger">@Model.TotalAmount?.ToString("#,##0") đ</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="small text-muted">Nội dung:</span>
+                            <span class="small fw-bold text-primary">@description</span>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mt-3 small mb-0">
+                        <i class="fa-solid fa-circle-info"></i> Đơn hàng sẽ được xử lý ngay sau khi hệ thống nhận được tiền.
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="card shadow-sm border-0 p-5 bg-light">
+                    <i class="fa-solid fa-truck-fast text-secondary mb-3" style="font-size: 40px;"></i>
+                    <h5 class="fw-bold">Thanh toán khi nhận hàng (COD)</h5>
+                    <p class="mb-0 text-secondary">Vui lòng chuẩn bị sẵn số tiền <strong>@Model.TotalAmount?.ToString("#,##0") đ</strong> khi shipper liên hệ giao hàng.</p>
+                </div>
+            }
+
+            <div class="mt-4 d-grid d-sm-flex gap-2 justify-content-center">
+                <a href="/" class="btn btn-dark btn-lg px-5">Tiếp tục mua sắm</a>
+                <a href="/Account/History" class="btn btn-outline-dark btn-lg px-4">Đơn hàng của tôi</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        /* Tối ưu hiển thị cho mobile */
+        @@media (max-width: 576px) {
+            .btn-lg {
+                font-size: 1rem;
+                padding: 12px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+}

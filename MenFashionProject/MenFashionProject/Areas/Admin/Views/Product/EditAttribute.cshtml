@@ -1,0 +1,58 @@
+﻿@model MenFashionProject.Models.ProductAttribute
+@{
+    ViewData["Title"] = "Sửa thuộc tính";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    string currentImg = ViewBag.CurrentImage as string;
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark fw-bold">
+                    Cập nhật thuộc tính: @Model.Product?.ProductName
+                </div>
+                <div class="card-body">
+                    <form asp-action="EditAttribute" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="id" value="@Model.AttributeId" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Kích thước (Size)</label>
+                            <input type="text" name="Size" class="form-control" value="@Model.Size" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Màu sắc</label>
+                            <input type="text" name="Color" class="form-control" value="@Model.Color" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Số lượng tồn</label>
+                            <input type="number" name="Quantity" class="form-control" value="@Model.Quantity" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Ảnh theo màu</label>
+
+                            @if (!string.IsNullOrEmpty(currentImg))
+                            {
+                                <div class="mb-2">
+                                    <img src="~/images/@currentImg" class="img-thumbnail" style="width: 100px; height: 100px; object-fit: cover;" />
+                                    <p class="text-muted small">Ảnh hiện tại</p>
+                                </div>
+                            }
+
+                            <input type="file" name="ColorImage" class="form-control" accept="image/*">
+                            <small class="text-muted fst-italic">Bỏ trống nếu không muốn thay đổi ảnh.</small>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-warning flex-grow-1">Lưu thay đổi</button>
+                            <a href="/Admin/Product/Attributes/@Model.ProductId" class="btn btn-secondary">Hủy</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

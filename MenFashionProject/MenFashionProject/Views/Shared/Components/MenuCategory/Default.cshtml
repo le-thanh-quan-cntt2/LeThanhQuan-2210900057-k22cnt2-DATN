@@ -1,0 +1,26 @@
+﻿@model IEnumerable<MenFashionProject.Models.Category>
+@{
+    var subCategories = ViewBag.AllCategories as List<MenFashionProject.Models.Category>;
+}
+
+<div class="mega-menu-content p-4">
+    <div class="row">
+        @foreach (var parent in Model)
+        {
+            <div class="col-md-3 mb-3">
+                <h6 class="text-uppercase fw-bold border-bottom pb-2 mb-3">@parent.CategoryName</h6>
+                <ul class="list-unstyled">
+                    @foreach (var sub in subCategories.Where(x => x.ParentId == parent.CategoryId))
+                    {
+                        <li class="mb-2">
+                            <a class="text-decoration-none text-secondary mega-item"
+                               asp-controller="Product" asp-action="Index" asp-route-categoryId="@sub.CategoryId">
+                                @sub.CategoryName
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+    </div>
+</div>

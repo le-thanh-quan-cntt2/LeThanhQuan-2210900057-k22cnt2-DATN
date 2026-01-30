@@ -1,0 +1,227 @@
+﻿.policy-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.8;
+}
+
+.policy-header h1 {
+    font-weight: 800;
+    font-size: 32px;
+    color: #333;
+}
+
+.policy-content h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 30px;
+    color: #000;
+    border-left: 4px solid #8db4d6; /* Màu xanh banner */
+    padding-left: 15px;
+}
+
+.policy-content p, .policy-content li {
+    color: #555;
+    font-size: 16px;
+}
+
+.policy-content ul {
+    padding-left: 20px;
+}
+
+/* Hiệu ứng mượt cho các link điều hướng */
+.policy-content a {
+    color: #8db4d6;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+
+/*history.css*/
+:root {
+    --premium-dark: #1a1a1a;
+    --premium-gold: #c5a059;
+    --premium-silver: #a8a8a8;
+    --soft-bg: #f8f9fa;
+    --glass-white: rgba(255, 255, 255, 0.15);
+}
+
+body {
+    background-color: #f4f7f6;
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- Thẻ VIP Card Premium --- */
+.vip-card-premium {
+    position: relative;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: transform 0.3s ease;
+}
+
+    .vip-card-premium:hover {
+        transform: translateY(-5px);
+    }
+
+.card-glass-overlay {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    transform: rotate(30deg);
+}
+
+.gold-glow {
+    color: var(--premium-gold) !important;
+    filter: drop-shadow(0 0 8px rgba(197, 160, 89, 0.6));
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+
+    100% {
+        opacity: 0.8;
+    }
+}
+
+/* --- Progress Bar --- */
+.custom-progress {
+    height: 8px !important;
+    background-color: rgba(255,255,255,0.1) !important;
+    border-radius: 10px;
+    overflow: visible;
+}
+
+.shadow-glow {
+    box-shadow: 0 0 10px var(--premium-gold);
+    border-radius: 10px;
+}
+
+.extra-small {
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+}
+
+/* --- Side Menu --- */
+.side-menu .list-group-item {
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent !important;
+}
+
+    .side-menu .list-group-item.active {
+        background-color: var(--premium-dark) !important;
+        border-left: 4px solid var(--premium-gold) !important;
+        color: #fff !important;
+    }
+
+    .side-menu .list-group-item:hover:not(.active) {
+        background-color: #fff;
+        padding-left: 1.5rem;
+        color: var(--premium-dark);
+    }
+
+/* --- Table Styles --- */
+.custom-table thead th {
+    background-color: #fdfdfd;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: #888;
+    border-bottom: 2px solid #eee;
+    padding-top: 1.2rem;
+    padding-bottom: 1.2rem;
+}
+
+.order-row {
+    transition: all 0.2s ease;
+}
+
+    .order-row:hover {
+        background-color: #fcfcfc !important;
+        transform: scale(1.005);
+    }
+
+/* --- Soft Badges --- */
+.badge-soft {
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.7rem;
+    display: inline-block;
+}
+
+.badge-soft-secondary {
+    background: #e2e3e5;
+    color: #41464b;
+}
+
+.badge-soft-info {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.badge-soft-primary {
+    background: #cfe2ff;
+    color: #084298;
+}
+
+.badge-soft-success {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.badge-soft-danger {
+    background: #f8d7da;
+    color: #842029;
+}
+
+/* --- Buttons & Animations --- */
+.hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .hover-lift:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.15) !important;
+    }
+
+.animation-pulse {
+    animation: pulse-orange 2s infinite;
+}
+
+@keyframes pulse-orange {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Empty State */
+.empty-state-icon i {
+    opacity: 0.1;
+}

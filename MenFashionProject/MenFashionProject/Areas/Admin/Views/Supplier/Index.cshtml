@@ -1,0 +1,105 @@
+﻿@model IEnumerable<MenFashionProject.Models.Supplier>
+
+@{
+    ViewData["Title"] = "Quản lý Nhà cung cấp";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin-supplier.css" />
+}
+
+<!-- ===== PAGE HEADER ===== -->
+<div class="page-header">
+    <h4>Quản lý Nhà cung cấp</h4>
+
+    <a href="/Admin/Supplier/Create" class="btn btn-add">
+        <i class="fa-solid fa-plus"></i> Thêm mới
+    </a>
+</div>
+
+<!-- ===== TABLE CARD ===== -->
+<div class="card shadow-sm border-0 rounded-3">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Tên Nhà Cung Cấp</th>
+                    <th>Liên hệ</th>
+                    <th>Địa chỉ</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">
+                            Không có nhà cung cấp nào
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold" data-label="Nhà cung cấp">
+                                @item.SupplierName
+                            </td>
+
+                            <td data-label="Liên hệ">
+                                <small>
+                                    <i class="fa-solid fa-phone me-1"></i>
+                                    @item.Phone
+                                </small>
+                                <br />
+                                <small>
+                                    <i class="fa-solid fa-envelope me-1"></i>
+                                    @item.Email
+                                </small>
+                            </td>
+
+                            <td data-label="Địa chỉ">
+                                <small>@item.Address</small>
+                            </td>
+
+                            <td data-label="Trạng thái">
+                                @if (item.Status == true)
+                                {
+                                    <span class="badge bg-success">Đang hợp tác</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Ngừng hợp tác</span>
+                                }
+                            </td>
+
+                            <td class="text-end" data-label="Thao tác">
+                                <a href="/Admin/Supplier/Edit/@item.SupplierId"
+                                   class="btn btn-sm btn-outline-info me-1"
+                                   title="Chỉnh sửa">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </a>
+
+                                <form action="/Admin/Supplier/Delete/@item.SupplierId"
+                                      method="post"
+                                      class="d-inline"
+                                      onsubmit="return confirm('Bạn có chắc chắn muốn xóa nhà cung cấp này?')">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger"
+                                            title="Xóa">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

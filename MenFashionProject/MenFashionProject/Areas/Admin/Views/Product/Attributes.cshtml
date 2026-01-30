@@ -1,0 +1,105 @@
+﻿@model MenFashionProject.Models.Product
+@{
+    ViewData["Title"] = "Quản lý thuộc tính";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4>Thuộc tính: <span class="text-primary">@Model.ProductName</span></h4>
+        <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">Thêm Size/Màu & Ảnh</div>
+                <div class="card-body">
+                    <form asp-action="AddAttribute" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="ProductId" value="@Model.ProductId" />
+
+                        <div class="mb-3">
+                            <label class="form-label">Kích thước (Size)</label>
+                            <input type="text" name="Size" class="form-control" placeholder="VD: S, M..." required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Màu sắc</label>
+                            <input type="text" name="Color" class="form-control" placeholder="VD: Đỏ, Xanh..." required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Ảnh theo màu (Tùy chọn)</label>
+                            <input type="file" name="ColorImage" class="form-control" accept="image/*">
+                            <small class="text-muted">Upload ảnh đại diện cho màu này (nếu chưa có)</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Số lượng tồn</label>
+                            <input type="number" name="Quantity" class="form-control" value="10" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">Thêm Thuộc Tính</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header">Danh sách Size/Màu hiện có</div>
+                <table class="table table-bordered mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Size</th>
+                            <th>Màu sắc</th>
+                            <th>Ảnh màu</th>
+                            <th>Tồn kho</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ProductAttributes)
+                        {
+                            // Tìm ảnh tương ứng với màu của dòng này
+                            var imgColor = Model.ProductImages
+                            .FirstOrDefault(i => i.Color == item.Color);
+                            <tr>
+                                <td class="fw-bold">@item.Size</td>
+                                <td>@item.Color</td>
+
+                                <td class="text-center">
+                                    @if (imgColor != null)
+                                    {
+                                        <img src="~/images/@imgColor.Url" style="width: 80px; height: 80px; object-fit: cover;" class="rounded border" />
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">Chưa có</span>
+                                    }
+                                </td>
+
+                                <td class="text-center">@item.Quantity</td>
+                                <td>
+                                    <div class="d-flex gap-2 justify-content-center">
+                                        <a asp-action="EditAttribute" asp-route-id="@item.AttributeId"
+                                           class="btn btn-sm btn-outline-warning" title="Sửa">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </a>
+
+                                        <form asp-action="DeleteAttribute" method="post" onsubmit="return confirm('Xóa dòng này?');">
+                                            <input type="hidden" name="id" value="@item.AttributeId" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Xóa">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

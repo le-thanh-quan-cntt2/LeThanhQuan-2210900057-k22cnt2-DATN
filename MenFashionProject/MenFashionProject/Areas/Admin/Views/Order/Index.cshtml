@@ -1,0 +1,94 @@
+﻿@model IEnumerable<MenFashionProject.Models.Order>
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold m-0">Danh sách Đơn hàng</h4>
+
+    <form method="get" action="@Url.Action("Index", "Order")" class="d-flex gap-2">
+        <select name="status" class="form-select form-select-sm" style="width: 200px;">
+            <option value="">-- Tất cả đơn hàng --</option>
+            <option value="-1" selected="@(ViewBag.CurrentStatus == -1)">Chưa hoàn thành</option>
+            <option value="1" selected="@(ViewBag.CurrentStatus == 1)">Chờ xác nhận</option>
+            <option value="2" selected="@(ViewBag.CurrentStatus == 2)">Đóng gói</option>
+            <option value="3" selected="@(ViewBag.CurrentStatus == 3)">Đang giao</option>
+            <option value="4" selected="@(ViewBag.CurrentStatus == 4)">Hoàn thành</option>
+            <option value="5" selected="@(ViewBag.CurrentStatus == 5)">Đã hủy</option>
+        </select>
+        <button type="submit" class="btn btn-sm btn-primary">
+            <i class="fa-solid fa-filter"></i> Lọc
+        </button>
+        @if (ViewBag.CurrentStatus != null)
+        {
+            <a href="@Url.Action("Index")" class="btn btn-sm btn-outline-secondary">Xóa lọc</a>
+        }
+    </form>
+</div>
+
+<div class="card shadow-sm">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+            <tr>
+                <th>Mã Đơn</th>
+                <th>Khách Hàng</th>
+                <th>Ngày Đặt</th>
+                <th>Tổng Tiền & Thanh Toán</th>
+                <th>Trạng Thái</th>
+                <th class="text-end">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><span class="fw-bold">@item.Code</span></td>
+                    <td>
+                        @item.CustomerName<br>
+                        <small class="text-muted">@item.Phone</small>
+                    </td>
+                    <td>@item.CreatedDate?.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        <span class="text-danger fw-bold">@item.TotalAmount?.ToString("#,##0") đ</span><br>
+                        @if (item.PaymentMethod == 2)
+                        {
+                            <span class="badge border border-primary text-primary" style="font-size: 10px;">Chuyển khoản QR</span>
+                        }
+                        else
+                        {
+                            <small class="text-muted" style="font-size: 10px;">COD (Tiền mặt)</small>
+                        }
+                    </td>
+                    <td>
+                        @if (item.Status == 1)
+                        {
+                            <span class="badge bg-warning text-dark">Chờ xác nhận</span>
+                        }
+                        else if (item.Status == 2)
+                        {
+                            <span class="badge bg-primary">Đóng gói</span>
+                        }
+                        else if (item.Status == 3)
+                        {
+                            <span class="badge bg-info text-dark">Đang giao</span>
+                        }
+                        else if (item.Status == 4)
+                        {
+                            <span class="badge bg-success">Hoàn thành</span>
+                        }
+                        else if (item.Status == 5)
+                        {
+                            <span class="badge bg-danger">Đã hủy</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        <a href="/Admin/Order/ViewOrder/@item.OrderId" class="btn btn-sm btn-outline-dark">
+                            <i class="fa-solid fa-eye"></i> Chi tiết
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

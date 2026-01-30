@@ -1,0 +1,169 @@
+﻿/* --- Root Variables --- */
+:root {
+    --dark-prime: #0f1116;
+    --dark-soft: #1c1f26;
+    --gold-prime: #d4af37;
+    --gold-light: #f9e29c;
+    --gold-gradient: linear-gradient(135deg, #d4af37 0%, #f9e29c 50%, #b8860b 100%);
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+/* --- Container & Background --- */
+.profile-vip-container {
+    min-height: 100vh;
+    background: radial-gradient(circle at top right, #1a1f29, #0f1116);
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- Glassmorphism Card --- */
+.glass-card {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 24px !important;
+}
+
+/* --- Avatar & VIP Effects --- */
+.avatar-circle-vip.glow-gold {
+    width: 110px;
+    height: 110px;
+    background: #1a1f29;
+    border: 3px solid transparent;
+    background-image: linear-gradient(#1a1f29, #1a1f29), var(--gold-gradient);
+    background-origin: border-box;
+    background-clip: content-box, border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+    margin: 0 auto;
+}
+
+.text-gradient-gold {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.badge-vip-rank {
+    background: var(--gold-gradient);
+    color: #000 !important;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.spending-box-vip {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+}
+
+/* --- Navigation Side Menu --- */
+.nav-link-vip {
+    background: transparent !important;
+    color: rgba(255,255,255,0.6) !important;
+    padding: 14px 20px !important;
+    transition: all 0.3s ease;
+}
+
+    .nav-link-vip:hover {
+        color: var(--gold-prime) !important;
+        transform: translateX(10px);
+    }
+
+    .nav-link-vip.active {
+        background: var(--gold-gradient) !important;
+        color: #000 !important;
+        font-weight: 700;
+        box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+    }
+
+/* --- Form VIP Inputs --- */
+.form-label-vip {
+    color: var(--gold-prime);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.input-group-vip {
+    display: flex;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+    .input-group-vip:focus-within {
+        border-color: var(--gold-prime);
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+    }
+
+.input-icon {
+    padding: 12px 18px;
+    color: rgba(255,255,255,0.3);
+    border-right: 1px solid var(--glass-border);
+}
+
+.form-control-vip {
+    background: transparent !important;
+    border: none !important;
+    color: #fff !important;
+    padding: 12px 15px;
+    width: 100%;
+}
+
+    .form-control-vip:focus {
+        outline: none;
+        box-shadow: none;
+    }
+
+/* --- Buttons --- */
+.btn-vip-gold {
+    background: var(--gold-gradient);
+    border: none;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-weight: 800;
+    color: #000;
+    transition: 0.4s;
+}
+
+    .btn-vip-gold:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4) !important;
+    }
+
+/* --- Alerts & Utilities --- */
+.alert-vip-success {
+    background: rgba(46, 213, 115, 0.15);
+    color: #2ed573;
+    border: 1px solid #2ed573;
+}
+
+.alert-vip-danger {
+    background: rgba(255, 71, 87, 0.15);
+    color: #ff4757;
+    border: 1px solid #ff4757;
+}
+
+.text-gold {
+    color: var(--gold-prime) !important;
+}
+
+.text-gold-dim {
+    color: rgba(212, 175, 55, 0.6);
+}
+
+.border-bottom-dark {
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.border-top-dark {
+    border-top: 1px solid var(--glass-border);
+}

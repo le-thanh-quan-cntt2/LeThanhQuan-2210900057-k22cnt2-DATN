@@ -1,0 +1,118 @@
+﻿@model IEnumerable<MenFashionProject.Models.Voucher>
+@{
+    ViewData["Title"] = "Quản lý mã giảm giá";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin/Voucher.css" />
+}
+<div class="container-fluid mt-4">
+    <div class="voucher-list-container shadow-sm p-4 bg-white rounded">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold"><i class="fa-solid fa-ticket-simple me-2"></i>Quản lý Mã giảm giá</h3>
+            <a asp-action="Create" class="btn btn-primary px-4 fw-bold">
+                <i class="fa-solid fa-plus me-1"></i> Tạo Voucher mới
+            </a>
+        </div>
+
+        @* --- FORM TÌM KIẾM & LỌC --- *@
+        <div class="search-bar mb-4 p-3 bg-light rounded border">
+            <form asp-action="Index" method="get" class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label small fw-bold">Tìm theo mã Voucher</label>
+                    <input type="text" name="searchCode" class="form-control"
+                           placeholder="Nhập mã cần tìm..." value="@ViewBag.SearchCode">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold">Phạm vi áp dụng</label>
+                    <select name="applyType" class="form-select">
+                        <option value="">-- Tất cả các loại --</option>
+                        <option value="1" selected="@(ViewBag.SelectedApplyType == 1)">Toàn đơn hàng</option>
+                        <option value="2" selected="@(ViewBag.SelectedApplyType == 2)">Sản phẩm cụ thể</option>
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-dark flex-grow-1">
+                        <i class="fa-solid fa-magnifying-glass me-1"></i> Lọc dữ liệu
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Làm mới</a>
+                </div>
+            </form>
+        </div>
+
+        @* --- BẢNG DANH SÁCH (Giữ nguyên phần bảng cũ của bạn) --- *@
+        <div class="table-responsive">
+            <table class="table table-hover border-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Mã</th>
+                        <th>Giá trị giảm</th>
+                        <th>Đơn tối thiểu</th>
+                        <th>Phạm vi</th>
+                        <th class="text-center">Hạn dùng</th>
+                        <th>Trạng thái</th>
+                        <th class="text-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-muted">Không tìm thấy mã giảm giá nào phù hợp.</td>
+                        </tr>
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold text-primary">@item.Code</td>
+                            <td class="fw-bold text-dark">
+                                @item.DiscountValue.ToString("#,##0") @(item.DiscountType == 1 ? "đ" : "%")
+                            </td>
+                            <td class="text-muted">@item.MinOrderAmount?.ToString("#,##0") đ</td>
+                            <td>
+                                @if (item.ApplyType == 1)
+                                {
+                                    <span class="badge bg-info-subtle text-info border border-info-subtle">Toàn đơn hàng</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning-subtle text-warning border border-warning-subtle">Sản phẩm cụ thể</span>
+                                }
+                            </td>
+                            <td class="text-center small">
+                                <span class="d-block fw-bold text-dark">@item.StartDate.ToString("dd/MM/yyyy")</span>
+                                <span class="text-muted">đến</span>
+                                <span class="d-block fw-bold text-dark">@item.EndDate.ToString("dd/MM/yyyy")</span>
+                            </td>
+                            <td>
+                                @if (item.IsActive == true)
+                                {
+                                    <span class="status-running">Đang chạy</span>
+                                }
+                                else
+                                {
+                                    <span class="status-paused">Tạm dừng</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center gap-2">
+                                    @* Nút Sửa: Đã nạp ID vào Route *@
+                                    <a asp-action="Edit" asp-route-id="@item.VoucherId" class="btn btn-sm btn-outline-primary btn-action">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </a>
+
+                                    <form asp-action="Delete" asp-route-id="@item.VoucherId" method="post"
+                                          onsubmit="return confirm('Xóa mã @item.Code?')">
+                                        <button type="submit" class="btn btn-sm btn-danger btn-action">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

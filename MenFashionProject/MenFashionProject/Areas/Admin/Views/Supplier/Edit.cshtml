@@ -1,0 +1,115 @@
+﻿@model MenFashionProject.Models.Supplier
+
+@{
+    ViewData["Title"] = "Cập nhật nhà cung cấp";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin/supplier.css" />
+}
+
+<div class="container-fluid px-4">
+
+    <!-- ===== PAGE TITLE ===== -->
+    <h4 class="mt-4 page-title">CẬP NHẬT THÔNG TIN NHÀ CUNG CẤP</h4>
+
+    <!-- ===== BREADCRUMB ===== -->
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item">
+            <a href="/Admin/Supplier">Nhà cung cấp</a>
+        </li>
+        <li class="breadcrumb-item active">
+            Chỉnh sửa
+        </li>
+    </ol>
+
+    <!-- ===== CARD ===== -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <!-- ===== FORM ===== -->
+            <form asp-action="Edit" method="post">
+
+                <!-- Hidden ID -->
+                <input type="hidden" asp-for="SupplierId" />
+
+                <!-- Validation -->
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- ===== ROW 1 ===== -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="SupplierName" class="form-label fw-bold">
+                            Tên nhà cung cấp
+                        </label>
+                        <input asp-for="SupplierName"
+                               class="form-control"
+                               placeholder="Nhập tên nhà cung cấp" />
+                        <span asp-validation-for="SupplierName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Phone" class="form-label fw-bold">
+                            Số điện thoại
+                        </label>
+                        <input asp-for="Phone"
+                               class="form-control"
+                               placeholder="Nhập số điện thoại" />
+                    </div>
+                </div>
+
+                <!-- ===== ROW 2 ===== -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Email" class="form-label fw-bold">
+                            Địa chỉ Email
+                        </label>
+                        <input asp-for="Email"
+                               type="email"
+                               class="form-control"
+                               placeholder="email@example.com" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Status" class="form-label fw-bold">
+                            Trạng thái hợp tác
+                        </label>
+                        <select asp-for="Status" class="form-select">
+                            <option value="true">Đang hợp tác</option>
+                            <option value="false">Tạm ngưng</option>
+                        </select>
+
+                    </div>
+                </div>
+
+                <!-- ===== ADDRESS ===== -->
+                <div class="mb-4">
+                    <label asp-for="Address" class="form-label fw-bold">
+                        Địa chỉ trụ sở
+                    </label>
+                    <textarea asp-for="Address"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Nhập địa chỉ nhà cung cấp"></textarea>
+                </div>
+
+                <!-- ===== ACTION BUTTONS ===== -->
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-info text-white px-4">
+                        <i class="fa-solid fa-pen-to-square me-1"></i>
+                        Lưu thay đổi
+                    </button>
+
+                    <a href="/Admin/Supplier"
+                       class="btn btn-outline-secondary px-4">
+                        Hủy bỏ
+                    </a>
+                </div>
+
+            </form>
+            <!-- END FORM -->
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,163 @@
+﻿@model MenFashionProject.Models.User
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="~/css/account.css" asp-append-version="true" />
+
+<div class="profile-vip-container">
+    <div class="container py-5">
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-vip-danger alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
+                <i class="fa-solid fa-triangle-exclamation me-2"></i> @TempData["ErrorMessage"]
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-lg profile-sidebar-vip glass-card">
+                    <div class="card-body text-center py-5">
+                        <div class="avatar-wrapper mb-3">
+                            <div class="avatar-circle-vip glow-gold">
+                                <i class="fa-solid fa-user-tie text-white"></i>
+                            </div>
+                            <a href="#" class="edit-avatar-vip"><i class="fa-solid fa-camera"></i></a>
+                        </div>
+                        <h4 class="fw-bold mb-1 text-gradient-gold">@Model.FullName</h4>
+                        <p class="text-light-50 small mb-3">@Model.Email</p>
+
+                        <div class="mb-3">
+                            <span class="badge badge-vip-rank rounded-pill px-4 py-2">
+                                <i class="fa-solid fa-crown me-2 gold-icon"></i> @ViewBag.Rank
+                            </span>
+                        </div>
+
+                        <div class="spending-box-vip p-3 rounded-4">
+                            <p class="small text-uppercase mb-1 tracking-wider text-muted">Tổng chi tiêu</p>
+                            <h5 class="fw-bold text-white mb-0">@ViewBag.TotalSpent.ToString("N0") <span class="currency-vip">đ</span></h5>
+                        </div>
+                    </div>
+
+                    <div class="list-group list-group-flush pb-4 px-3 side-menu-vip">
+                        <a href="/Account/History" class="list-group-item list-group-item-action border-0 rounded-3 mb-2 nav-link-vip">
+                            <i class="fa-solid fa-clock-rotate-left me-3"></i>Lịch sử mua hàng
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action border-0 rounded-3 mb-2 nav-link-vip active">
+                            <i class="fa-solid fa-id-card me-3"></i>Thông tin tài khoản
+                        </a>
+                        <a href="javascript:void(0);" class="list-group-item list-group-item-action border-0 rounded-3 mb-2 nav-link-vip text-gold" data-bs-toggle="modal" data-bs-target="#changePasswordModal">
+                            <i class="fa-solid fa-key me-3"></i>Đổi mật khẩu
+                        </a>
+                        <hr class="border-secondary opacity-25 mx-3">
+                        <a href="/Account/Logout" class="list-group-item list-group-item-action border-0 rounded-3 text-danger-vip nav-link-vip">
+                            <i class="fa-solid fa-right-from-bracket me-3"></i>Đăng xuất
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-lg profile-main-card-vip glass-card">
+                    <div class="card-header bg-transparent py-4 border-bottom-dark">
+                        <h4 class="fw-bold m-0 text-white">THIẾT LẬP HỒ SƠ</h4>
+                        <p class="text-light-50 small mb-0">Quản lý thông tin cá nhân để bảo mật tài khoản</p>
+                    </div>
+
+                    <div class="card-body p-4 p-md-5">
+                        @if (TempData["SuccessMessage"] != null)
+                        {
+                            <div class="alert alert-vip-success alert-dismissible fade show border-0 shadow-sm mb-4" role="alert">
+                                <i class="fa-solid fa-circle-check me-2"></i> @TempData["SuccessMessage"]
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        }
+
+                        <form asp-action="UpdateProfile" method="post" class="needs-validation">
+                            <input type="hidden" name="UserId" value="@Model.UserId" />
+
+                            <div class="row g-4">
+                                <div class="col-12">
+                                    <label class="form-label-vip">Họ và tên</label>
+                                    <div class="input-group-vip">
+                                        <span class="input-icon"><i class="fa-regular fa-user"></i></span>
+                                        <input type="text" name="FullName" class="form-control-vip" value="@Model.FullName" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label-vip">Số điện thoại</label>
+                                    <div class="input-group-vip">
+                                        <span class="input-icon"><i class="fa-solid fa-phone-flip"></i></span>
+                                        <input type="text" name="Phone" class="form-control-vip" value="@Model.Phone" placeholder="Chưa cập nhật">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label-vip">Địa chỉ Email</label>
+                                    <div class="input-group-vip readonly-box">
+                                        <span class="input-icon"><i class="fa-regular fa-envelope"></i></span>
+                                        <input type="email" name="Email" class="form-control-vip" value="@Model.Email" readonly>
+                                    </div>
+                                    <div class="form-text mt-2 text-gold-dim small">Email đăng nhập cố định.</div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label-vip">Địa chỉ nhận hàng</label>
+                                    <div class="input-group-vip">
+                                        <span class="input-icon align-items-start pt-3"><i class="fa-solid fa-location-dot"></i></span>
+                                        <textarea name="Address" class="form-control-vip py-3" rows="3" placeholder="Ví dụ: 123 Đường ABC, Quận X, TP. Y">@Model.Address</textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-5 border-top-dark pt-4 text-end">
+                                <button type="submit" class="btn-vip-gold px-5 shadow-glow">
+                                    <i class="fa-solid fa-shield-halved me-2"></i>CẬP NHẬT HỒ SƠ
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-vip glass-card border-gold">
+                <div class="modal-header border-0 pt-4 px-4">
+                    <h5 class="modal-title fw-bold text-gradient-gold">ĐỔI MẬT KHẨU</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form asp-action="ChangePassword" asp-controller="Account" method="post">
+                        <div class="mb-3">
+                            <label class="form-label text-light-50 small">Mật khẩu hiện tại</label>
+                            <div class="input-group-vip">
+                                <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+                                <input type="password" name="OldPassword" class="form-control-vip" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-light-50 small">Mật khẩu mới</label>
+                            <div class="input-group-vip">
+                                <span class="input-icon"><i class="fa-solid fa-shield-halved"></i></span>
+                                <input type="password" name="NewPassword" class="form-control-vip" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-light-50 small">Xác nhận mật khẩu mới</label>
+                            <div class="input-group-vip">
+                                <span class="input-icon"><i class="fa-solid fa-check-double"></i></span>
+                                <input type="password" name="ConfirmPassword" class="form-control-vip" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-vip-gold w-100 py-3">XÁC NHẬN THAY ĐỔI</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

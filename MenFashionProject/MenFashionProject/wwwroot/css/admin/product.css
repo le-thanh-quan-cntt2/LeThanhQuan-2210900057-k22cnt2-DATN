@@ -1,0 +1,114 @@
+﻿/* ================= PRODUCT ADMIN ================= */
+
+.page-title {
+    font-weight: 800;
+}
+
+/* Card */
+.admin-card {
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+/* Table */
+.admin-table thead th {
+    background-color: #f8f9fa;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-weight: 700;
+    color: #6b7280;
+    border-bottom: none;
+}
+
+.admin-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+    .admin-table tbody tr:hover {
+        background-color: #f1f5f9;
+    }
+
+/* Product image */
+.product-thumb {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+/* Action buttons */
+.action-btn {
+    border-radius: 8px;
+    padding: 6px 10px;
+    margin: 0 2px;
+}
+
+/* Add button */
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+/* Filter box */
+.admin-card .form-select {
+    border-radius: 10px;
+}
+
+.admin-card label {
+    font-size: 14px;
+    color: #374151;
+}
+/* ================= PRODUCT DETAIL ================= */
+
+/* Group option */
+.option-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Button chung cho size & màu */
+.btn-option {
+    border: 1px solid #ced4da;
+    background-color: #fff;
+    color: #212529;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+    /* Hover */
+    .btn-option:hover {
+        border-color: #212529;
+    }
+
+    /* Được chọn */
+    .btn-option.active {
+        background-color: #212529;
+        color: #fff;
+        border-color: #212529;
+    }
+
+/* Size button */
+.btn-size {
+    min-width: 48px;
+    text-align: center;
+}
+
+/* Color button */
+.btn-color {
+    text-transform: capitalize;
+}
+
+/* Disabled (nếu sau này dùng tồn kho) */
+.btn-option.disabled,
+.btn-option:disabled {
+    background-color: #f1f3f5;
+    color: #adb5bd;
+    border-color: #dee2e6;
+    cursor: not-allowed;
+}
